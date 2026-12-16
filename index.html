@@ -138,15 +138,17 @@
       <sc-for list="{{ tiers }}" as="t" hint-placeholder-count="3">
         <div style-hover="{{ tierHoverStyle }}" style="flex:1 1 280px; max-width:320px; background:var(--surface-card); border-radius:var(--radius-lg); border:3px solid {{ t.color }}; box-shadow:var(--shadow-md); padding:var(--space-6); display:flex; flex-direction:column; gap:var(--space-4); position:relative; transition:transform .18s ease, box-shadow .18s ease;">
           <sc-if value="{{ t.popular }}" hint-placeholder-val="{{ false }}">
-            
+            <div style="position:absolute; top:-14px; right:20px;">
+              <x-import component-from-global-scope="SomsatangOnlineDesignSystem_20ac9a.Badge" hint-size="auto,24px" color="yellow">인기</x-import>
+            </div>
           </sc-if>
           <img src="{{ t.icon }}" alt="" style="width:48px; height:48px; image-rendering:pixelated; display:block;">
           <div style="font-family:var(--font-display); font-size:var(--text-xl); color:{{ t.color }};">{{ t.name }}</div>
           <div style="font-size:var(--text-lg); font-weight:var(--weight-bold); color:var(--ink-900);">{{ t.price }}</div>
           <sc-if value="{{ t.nitro }}" hint-placeholder-val="{{ false }}">
-            <div style="background:linear-gradient(135deg, #F1ECFF 0%, #FCE9F5 100%); border:2px dashed #8B7BD8; border-radius:var(--radius-md); padding:var(--space-3); display:flex; flex-direction:column; gap:var(--space-1);">
+            <div style="background:#EEF0FE; border:2px solid #5865F2; border-radius:var(--radius-md); padding:var(--space-3); display:flex; flex-direction:column; gap:var(--space-1);">
               <div style="display:flex; align-items:center; gap:var(--space-2);">
-                <span style="background:#5B4BB7; color:var(--white); font-size:var(--text-xs); font-weight:var(--weight-bold); padding:2px 8px; border-radius:var(--radius-pill);">한정</span>
+                <span style="background:#5865F2; color:var(--white); font-size:var(--text-xs); font-weight:var(--weight-bold); padding:2px 10px; border-radius:var(--radius-pill); white-space:nowrap;">Discord 한정</span>
                 <span style="font-size:var(--text-sm); font-weight:var(--weight-bold); color:#3F3388;">디스코드 서버 부스트로도 받을 수 있어요</span>
               </div>
               <div style="font-size:var(--text-xs); color:#4A4060; line-height:var(--leading-normal);">솜사탕 온라인 디스코드 서버를 부스트하면, 부스트를 유지하는 동안 마카롱 후원 등급을 드려요.</div>
@@ -194,9 +196,7 @@
         </div>
       </div>
     </div>
-  <div style="position: absolute; top: 235px; left: 390px">
-              <x-import component-from-global-scope="SomsatangOnlineDesignSystem_20ac9a.Badge" hint-size="auto,24px" color="yellow">인기</x-import>
-            </div></div>
+</div>
 
   <!-- NOTICE -->
   <div id="notice" data-screen-label="공지 사항" style="{{ revealStyle_notice }}">
@@ -334,7 +334,7 @@ class Component extends DCLogic {
     { n:6, text:"모든 이용자를 존중하는 매너 플레이를 부탁해요." },
   ];
 
-  discordUrl = "https://discord.gg/ubd5v9FmwN";
+  discordUrl = "https://discord.com/invite/vDURM9cE9p";
 
   featureIcons = ["lock", "coin", "phone", "anvil", "enchanted-book", "wheat", "fishing-rod", "frying-pan", "dragon", "magic-staff", "quest", "house"];
 
