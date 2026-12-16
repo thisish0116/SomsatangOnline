@@ -143,6 +143,15 @@
           <img src="{{ t.icon }}" alt="" style="width:48px; height:48px; image-rendering:pixelated; display:block;">
           <div style="font-family:var(--font-display); font-size:var(--text-xl); color:{{ t.color }};">{{ t.name }}</div>
           <div style="font-size:var(--text-lg); font-weight:var(--weight-bold); color:var(--ink-900);">{{ t.price }}</div>
+          <sc-if value="{{ t.nitro }}" hint-placeholder-val="{{ false }}">
+            <div style="background:linear-gradient(135deg, #F1ECFF 0%, #FCE9F5 100%); border:2px dashed #8B7BD8; border-radius:var(--radius-md); padding:var(--space-3); display:flex; flex-direction:column; gap:var(--space-1);">
+              <div style="display:flex; align-items:center; gap:var(--space-2);">
+                <span style="background:#5B4BB7; color:var(--white); font-size:var(--text-xs); font-weight:var(--weight-bold); padding:2px 8px; border-radius:var(--radius-pill);">한정</span>
+                <span style="font-size:var(--text-sm); font-weight:var(--weight-bold); color:#3F3388;">디스코드 서버 부스트로도 받을 수 있어요</span>
+              </div>
+              <div style="font-size:var(--text-xs); color:#4A4060; line-height:var(--leading-normal);">솜사탕 온라인 디스코드 서버를 부스트하면, 부스트를 유지하는 동안 마카롱 후원 등급을 드려요.</div>
+            </div>
+          </sc-if>
           <div style="display:flex; flex-direction:column; gap:var(--space-2); flex:1;">
             <sc-for list="{{ t.perks }}" as="p" hint-placeholder-count="5">
               <div style="display:flex; align-items:center; gap:var(--space-2); font-size:var(--text-sm); color:var(--text-body);">
@@ -291,7 +300,7 @@ class Component extends DCLogic {
   tiers = [
     { emoji:"🍭", name:"솜사탕 후원", price:"5,000원", color:"var(--pink-400)", popular:false, btnStyle:{}, qr:"assets/qr_5000.jpg",
       perks:["전용 칭호 지급","매일 후원 코인 1개","치장 아이템 1종","커스텀 닉네임 적용"] },
-    { emoji:"🧁", name:"마카롱 후원", price:"15,000원", color:"var(--blue-400)", popular:true, btnStyle:{ background:"var(--brand-secondary)" }, qr:"assets/qr_15000.jpg",
+    { emoji:"🧁", name:"마카롱 후원", price:"15,000원", color:"var(--blue-400)", popular:true, nitro:true, btnStyle:{ background:"var(--brand-secondary)" }, qr:"assets/qr_15000.jpg",
       perks:["전용 칭호 지급","컬러 닉네임 적용","매일 후원 코인 2개","치장 아이템 3종"] },
     { emoji:"🌈", name:"레인보우 후원", price:"30,000원", color:"var(--yellow-500)", popular:false, btnStyle:{ background:"var(--yellow-400)", color:"var(--ink-900)" }, qr:"assets/qr_30000.jpg",
       perks:["전용 칭호 지급","컬러 닉네임 적용","매일 후원 코인 3개","치장 아이템 5종","개인 특별 잔상 제공"] },
@@ -325,7 +334,7 @@ class Component extends DCLogic {
     { n:6, text:"모든 이용자를 존중하는 매너 플레이를 부탁해요." },
   ];
 
-  discordUrl = "https://discord.com/invite/MZn8cZUvm4";
+  discordUrl = "https://discord.gg/ubd5v9FmwN";
 
   featureIcons = ["lock", "coin", "phone", "anvil", "enchanted-book", "wheat", "fishing-rod", "frying-pan", "dragon", "magic-staff", "quest", "house"];
 
