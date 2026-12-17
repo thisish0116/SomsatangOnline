@@ -358,7 +358,8 @@ class Component extends DCLogic {
 
   async fetchNotices() {
     try {
-      const res = await fetch("http://somsatangonline.kro.kr/rss.xml");
+      const res = await fetch("https://somsatangonline.kro.kr/rss.xml", { cache: "no-store" });
+      if (!res.ok) return;
       const xmlText = await res.text();
       const doc = new DOMParser().parseFromString(xmlText, "text/xml");
       const items = [...doc.querySelectorAll("item")].slice(0, 5);
@@ -366,10 +367,14 @@ class Component extends DCLogic {
       const stripHtml = (html) => {
         const div = document.createElement("div");
         div.innerHTML = (html || "").replace(/<br\s*\/?>/gi, "\n");
-        return (div.textContent || "").trim();
+        return (div.textContent || "")
+          .replace(/__|\*\*/g, "")
+          .replace(/^\s*@(everyone|here)\s*$/gm, "")
+          .replace(/\n{3,}/g, "\n\n")
+          .trim();
       };
       const notices = items.map(it => {
-        const title = it.querySelector("title")?.textContent ?? "";
+        const title = (it.querySelector("title")?.textContent ?? "").replace(/^\s*#+\s*/, "").trim();
         const link = it.querySelector("link")?.textContent ?? "";
         const contentEl = it.getElementsByTagName("content:encoded")[0] || it.querySelector("description");
         const detail = stripHtml(contentEl?.textContent ?? "");
