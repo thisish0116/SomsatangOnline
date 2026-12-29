@@ -29,6 +29,8 @@
   <style>
     @keyframes ss-float { 0%,100% { transform: translateY(0px) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
     @keyframes ss-twinkle { 0%,100% { opacity:0.3; transform:scale(0.8); } 50% { opacity:1; transform:scale(1.15); } }
+    @font-face { font-family:"MemomentKkukkukk"; src:url("assets/fonts/MemomentKkukkukk.ttf") format("truetype"); font-display:swap; }
+    :root { --font-display:"MemomentKkukkukk", "Dalmoori", system-ui, sans-serif; }
     body { margin:0; background:var(--surface-page); font-family:var(--font-body); color:var(--text-body); }
     a { color:var(--text-link); }
     a:hover { color:var(--text-link-hover); }
@@ -55,25 +57,6 @@
     </div>
   </div>
 
-  <!-- OPEN COUNTDOWN -->
-  <div id="countdown" data-screen-label="오픈 카운트다운" style="position:relative; overflow:hidden; padding:var(--space-12) var(--space-8) var(--space-12); text-align:center; background:linear-gradient(135deg, var(--pink-200) 0%, var(--yellow-100) 50%, var(--blue-200) 100%); border-bottom:3px solid var(--outline-toon); display:flex; flex-direction:column; align-items:center; gap:var(--space-4);">
-    <img src="assets/pixel/sparkle.png" alt="" aria-hidden="true" style="position:absolute; top:40px; left:10%; width:48px; height:48px; image-rendering:pixelated; animation:ss-twinkle 2.6s ease-in-out infinite;">
-    <img src="assets/pixel/lollipop.png" alt="" aria-hidden="true" style="position:absolute; bottom:50px; right:12%; width:48px; height:48px; image-rendering:pixelated; animation:ss-float 4s ease-in-out infinite .5s;">
-    <img src="assets/pixel/star.png" alt="" aria-hidden="true" style="position:absolute; top:70px; right:22%; width:32px; height:32px; image-rendering:pixelated; animation:ss-twinkle 2.2s ease-in-out infinite .9s;">
-    <x-import component-from-global-scope="SomsatangOnlineDesignSystem_20ac9a.Badge" hint-size="auto,24px" color="yellow"><img src="assets/pixel/warning.png" alt="" style="width:16px; height:16px; image-rendering:pixelated; vertical-align:-3px; margin-right:4px;">서버 오픈 준비중</x-import>
-    <div style="font-family:var(--font-display); font-size:var(--text-xl); color:var(--ink-900);">정식 오픈까지</div>
-    <div aria-label="{{ ddayAria }}" style="font-family:var(--font-display); font-size:clamp(110px, 20vw, 240px); line-height:1; color:var(--white); letter-spacing:0.02em; text-shadow:5px 0 0 var(--outline-toon), -5px 0 0 var(--outline-toon), 0 5px 0 var(--outline-toon), 0 -5px 0 var(--outline-toon), 5px 5px 0 var(--outline-toon), -5px -5px 0 var(--outline-toon), 5px -5px 0 var(--outline-toon), -5px 5px 0 var(--outline-toon), 10px 12px 0 rgba(91,58,46,0.3); animation:ss-float 5s ease-in-out infinite;">{{ ddayLabel }}</div>
-    <div style="font-size:var(--text-lg); font-weight:var(--weight-bold); color:var(--ink-900);">{{ openDateLabel }} 정식 오픈 예정</div>
-    <div style="display:flex; gap:var(--space-3); flex-wrap:wrap; justify-content:center; margin-top:var(--space-2);">
-      <sc-for list="{{ countdownUnits }}" as="u" hint-placeholder-count="4">
-        <div style="min-width:88px; background:var(--white); border:3px solid var(--outline-toon); border-radius:var(--radius-md); box-shadow:4px 4px 0 var(--outline-toon); padding:var(--space-3) var(--space-4); display:flex; flex-direction:column; align-items:center; gap:var(--space-1);">
-          <div style="font-family:var(--font-display); font-size:var(--text-2xl); color:var(--ink-900); line-height:1;">{{ u.v }}</div>
-          <div style="font-size:var(--text-xs); font-weight:var(--weight-bold); color:var(--brown-500);">{{ u.l }}</div>
-        </div>
-      </sc-for>
-    </div>
-  </div>
-
   <!-- HERO -->
   <div id="hero" data-screen-label="메인 홍보" style="position:relative; padding:var(--space-16) var(--space-8) var(--space-20); display:flex; align-items:center; gap:var(--space-16); flex-wrap:wrap; justify-content:center; overflow:hidden; background:linear-gradient(180deg, var(--blue-100) 0%, var(--surface-page) 70%);">
     <canvas ref="{{ cloudCanvasRef }}" style="position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none;"></canvas>
@@ -85,7 +68,7 @@
       <div style="display:flex; gap:var(--space-2); flex-wrap:wrap;">
         <x-import component-from-global-scope="SomsatangOnlineDesignSystem_20ac9a.Badge" hint-size="auto,24px" color="blue">마인크래프트 26.3 (최신 버전)</x-import>
         <x-import component-from-global-scope="SomsatangOnlineDesignSystem_20ac9a.Badge" hint-size="auto,24px" color="pink">자바 에디션</x-import>
-        <x-import component-from-global-scope="SomsatangOnlineDesignSystem_20ac9a.Badge" hint-size="auto,24px" color="yellow">12월 오픈 예정</x-import>
+        <x-import component-from-global-scope="SomsatangOnlineDesignSystem_20ac9a.Badge" hint-size="auto,24px" color="yellow">정식 오픈!</x-import>
       </div>
       <h1 style="font-family:var(--font-display); font-size:var(--text-4xl); line-height:var(--leading-tight); color:var(--pink-600); margin:0; text-shadow:2px 2px 0 var(--outline-toon); white-space:pre-line;">{{ heroTitle }}</h1>
       <p style="font-size:var(--text-md); line-height:var(--leading-normal); color:var(--text-muted); margin:0;">{{ heroDesc }}</p>
@@ -253,34 +236,9 @@
 </div>
 
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;colorTheme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;개선안&quot;,&quot;기존&quot;],&quot;default&quot;:&quot;개선안&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;테마&quot;},&quot;primaryColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#f3bef1&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;테마&quot;},&quot;bgColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#fff8f0&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;테마&quot;},&quot;buttonColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#fbd0d0&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;테마&quot;},&quot;cardRadius&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:10,&quot;min&quot;:0,&quot;max&quot;:40,&quot;step&quot;:2,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;레이아웃&quot;},&quot;shadowIntensity&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:15,&quot;min&quot;:0,&quot;max&quot;:60,&quot;step&quot;:5,&quot;unit&quot;:&quot;%&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;레이아웃&quot;},&quot;fontScale&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:95,&quot;min&quot;:80,&quot;max&quot;:130,&quot;step&quot;:5,&quot;unit&quot;:&quot;%&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;레이아웃&quot;},&quot;openDate&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;2026-12-25&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;콘텐츠&quot;},&quot;bannerImage&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;assets/game/spawn.png&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;콘텐츠&quot;},&quot;heroTitle&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;솜사탕처럼\n달콤한 서버,\n솜사탕 온라인&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;콘텐츠&quot;},&quot;heroDesc&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;경제·성장·모험이 가득한 마인크래프트 서버가 12월 정식 오픈을 준비하고 있어요. 나만의 마을, 던전 정복, 친구들과의 모험이 곧 시작돼요!&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;콘텐츠&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;colorTheme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;개선안&quot;,&quot;기존&quot;],&quot;default&quot;:&quot;개선안&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;테마&quot;},&quot;primaryColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#f3bef1&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;테마&quot;},&quot;bgColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#fff8f0&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;테마&quot;},&quot;buttonColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#fbd0d0&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;테마&quot;},&quot;cardRadius&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:10,&quot;min&quot;:0,&quot;max&quot;:40,&quot;step&quot;:2,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;레이아웃&quot;},&quot;shadowIntensity&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:15,&quot;min&quot;:0,&quot;max&quot;:60,&quot;step&quot;:5,&quot;unit&quot;:&quot;%&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;레이아웃&quot;},&quot;fontScale&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:95,&quot;min&quot;:80,&quot;max&quot;:130,&quot;step&quot;:5,&quot;unit&quot;:&quot;%&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;레이아웃&quot;},&quot;bannerImage&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;assets/game/spawn.png&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;콘텐츠&quot;},&quot;heroTitle&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;솜사탕처럼\n달콤한 서버,\n솜사탕 온라인&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;콘텐츠&quot;},&quot;heroDesc&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;경제·성장·모험이 가득한 마인크래프트 서버가 정식 오픈했어요! 지금 접속해서 나만의 마을을 꾸리고, 던전을 정복하고, 친구들과 함께해요!&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;콘텐츠&quot;}}">
 class Component extends DCLogic {
-  state = { copied: false, revealed: {}, notices: null, qrTier: null, expandedNotice: null, now: Date.now() };
-
-  countdownVals() {
-    const raw = String(this.props.openDate || "2026-12-25").trim();
-    const openAt = new Date(raw + "T00:00:00+09:00");
-    const valid = !isNaN(openAt.getTime());
-    const diff = valid ? Math.max(0, openAt.getTime() - this.state.now) : 0;
-    const dayN = Math.ceil(diff / 86400000);
-    const days = Math.floor(diff / 86400000);
-    const hours = Math.floor(diff / 3600000) % 24;
-    const mins = Math.floor(diff / 60000) % 60;
-    const secs = Math.floor(diff / 1000) % 60;
-    const pad = (n) => String(n).padStart(2, "0");
-    const [y, mo, d] = raw.split("-").map(Number);
-    return {
-      ddayLabel: !valid ? "D-?" : dayN > 0 ? `D-${dayN}` : "D-DAY",
-      ddayAria: !valid ? "오픈일 미정" : dayN > 0 ? `정식 오픈까지 ${dayN}일` : "오늘 정식 오픈",
-      openDateLabel: valid ? `${y}년 ${mo}월 ${d}일` : "12월 중",
-      countdownUnits: [
-        { v: days, l: "일" },
-        { v: pad(hours), l: "시간" },
-        { v: pad(mins), l: "분" },
-        { v: pad(secs), l: "초" },
-      ],
-    };
-  }
+  state = { copied: false, revealed: {}, notices: null, qrTier: null, expandedNotice: null };
 
   features = [
     { emoji:"🧱", title:"개인 건설 차단", desc:"내 땅은 안전하게! 원치 않는 건설과 파괴를 막아주는 개인 보호 시스템.", bg:"var(--pink-100)", imgDisplay:"block", imgSrc:"assets/game/build-protect.png", url:"https://roan-lark-42e.notion.site/28be0447afaa801b82a5f10b8a252ba4" },
@@ -339,7 +297,6 @@ class Component extends DCLogic {
   featureIcons = ["lock", "coin", "phone", "anvil", "enchanted-book", "wheat", "fishing-rod", "frying-pan", "dragon", "magic-staff", "quest", "house"];
 
   componentDidMount() {
-    this.clockTimer = setInterval(() => this.setState({ now: Date.now() }), 1000);
     this.fetchNotices();
     this.initCloudCanvas();
     this.observer = new IntersectionObserver((entries) => {
@@ -390,7 +347,6 @@ class Component extends DCLogic {
   }
 
   componentWillUnmount() {
-    if (this.clockTimer) clearInterval(this.clockTimer);
     if (this.observer) this.observer.disconnect();
     if (this.cloudCleanup) this.cloudCleanup();
   }
@@ -607,8 +563,7 @@ class Component extends DCLogic {
       featureHoverStyle: { transform: "translateY(-6px)", boxShadow: `0 12px 24px rgba(139,90,74,${shadowAlpha * 0.9})` },
       cloudCanvasRef: (el) => { this.cloudCanvasRef = el; },
       heroTitle: this.props.heroTitle ?? "솜사탕처럼\n달콤한 서버,\n솜사탕 온라인",
-      heroDesc: this.props.heroDesc ?? "경제·성장·모험이 가득한 마인크래프트 서버가 12월 정식 오픈을 준비하고 있어요. 나만의 마을, 던전 정복, 친구들과의 모험이 곧 시작돼요!",
-      ...this.countdownVals(),
+      heroDesc: this.props.heroDesc ?? "경제·성장·모험이 가득한 마인크래프트 서버가 정식 오픈했어요! 지금 접속해서 나만의 마을을 꾸리고, 던전을 정복하고, 친구들과 함께해요!",
       bannerImage: this.props.bannerImage ?? "assets/game/spawn.png",
       closeQr: () => this.setState({ qrTier: null }),
       qrTier: !!this.state.qrTier,
